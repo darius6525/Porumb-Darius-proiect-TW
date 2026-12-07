@@ -41,25 +41,25 @@ password parola123.
 ## Stage 10 Checklist
 | ID | Requirement | Where (permalink) | How to check |
 | --- | --- | --- | --- |
-| S10-R1 | three tables with primary and foreign keys | database/schema.sql#L18-L44 | read |
-| S10-R2 | data survives server and container restart | docker-compose.yml (volume db_data) | restart, refresh |
-| S10-R3 | list shows the category name via JOIN | backend/src/routes/tasks.js#L11-L16 (SELECT_TASK) | open the list |
-| S10-R4 | add, edit, toggle, delete from the UI | frontend/src/pages/TaskDetaliuPage.jsx#L39-L54 | try each |
-| S10-R5 | no SQL built from client values | backend/src/routes/tasks.js (all queries use ?) | search for ${ in queries |
-| S10-R6 | .env not on GitHub, app user is not root | .gitignore, backend/.env.example | repo file list |
-| S10-R7 | compose up starts the DB, down -v resets it | docker-compose.yml | run both |
-| S10-R8 | README Stage 10 section + AI log | README.md, ai-log/etapa-10.md | read |
-| S10-R9 | commit "Stage 10" pushed | [Commit Link](https://github.com/darius6525/Porumb-Darius-proiect-TW/commits/main) | commit history |
+| S10-R1 | three tables with primary and foreign keys | [schema.sql#L18-L44](https://github.com/darius6525/Porumb-Darius-proiect-TW/blob/75b5645f468fdcf1478ad334bdc8819a256edf87/database/schema.sql#L18-L44) | read |
+| S10-R2 | data survives server and container restart | [docker-compose.yml#L17-L21 (volume db_data)](https://github.com/darius6525/Porumb-Darius-proiect-TW/blob/75b5645f468fdcf1478ad334bdc8819a256edf87/docker-compose.yml#L17-L21) | restart, refresh |
+| S10-R3 | list shows the category name via JOIN | [tasks.js#L11-L16 (SELECT_TASK)](https://github.com/darius6525/Porumb-Darius-proiect-TW/blob/75b5645f468fdcf1478ad334bdc8819a256edf87/backend/src/routes/tasks.js#L11-L16) | open the list |
+| S10-R4 | add, edit, toggle, delete from the UI | [TaskDetaliuPage.jsx#L39-L54](https://github.com/darius6525/Porumb-Darius-proiect-TW/blob/75b5645f468fdcf1478ad334bdc8819a256edf87/frontend/src/pages/TaskDetaliuPage.jsx#L39-L54) | try each |
+| S10-R5 | no SQL built from client values | [tasks.js (all queries use ?)](https://github.com/darius6525/Porumb-Darius-proiect-TW/blob/75b5645f468fdcf1478ad334bdc8819a256edf87/backend/src/routes/tasks.js) | search for ${ in queries |
+| S10-R6 | .env not on GitHub, app user is not root | [.gitignore](https://github.com/darius6525/Porumb-Darius-proiect-TW/blob/75b5645f468fdcf1478ad334bdc8819a256edf87/.gitignore), [.env.example](https://github.com/darius6525/Porumb-Darius-proiect-TW/blob/75b5645f468fdcf1478ad334bdc8819a256edf87/backend/.env.example) | repo file list |
+| S10-R7 | compose up starts the DB, down -v resets it | [docker-compose.yml](https://github.com/darius6525/Porumb-Darius-proiect-TW/blob/75b5645f468fdcf1478ad334bdc8819a256edf87/docker-compose.yml) | run both |
+| S10-R8 | README Stage 10 section + AI log | [README.md](https://github.com/darius6525/Porumb-Darius-proiect-TW/blob/75b5645f468fdcf1478ad334bdc8819a256edf87/README.md), [etapa-10.md](https://github.com/darius6525/Porumb-Darius-proiect-TW/blob/75b5645f468fdcf1478ad334bdc8819a256edf87/ai-log/etapa-10.md) | read |
+| S10-R9 | commit "Stage 10" pushed | [Commit Link](https://github.com/darius6525/Porumb-Darius-proiect-TW/commit/75b5645f468fdcf1478ad334bdc8819a256edf87) | commit history |
 
 ## Stage 11 Checklist
 | ID | Requirement | Where (permalink) | How to check |
 | --- | --- | --- | --- |
-| S11-R1 | register creates an account; password stored only as a bcrypt hash | backend/src/routes/auth.js#L27-L55 | SELECT parola_hash FROM users |
-| S11-R2 | wrong login returns 401 with a message that does not say what was wrong | backend/src/routes/auth.js#L58-L75 | wrong password, unknown email |
-| S11-R3 | protected route returns 401 without token | backend/src/app.js#L20, backend/src/middleware/auth.js | curl without header |
-| S11-R4 | two users see different lists | backend/src/routes/tasks.js (req.user.id) | log in as Ana, then Bogdan |
-| S11-R5 | another user's item gives 404 on read, update and delete | backend/src/routes/tasks.js#L32-L46 (loadTask) | curl with Ana's token on Bogdan's id |
-| S11-R6 | user_id comes only from req.user.id | backend/src/routes/tasks.js | search for DEMO_USER_ID, req.body.user_id |
-| S11-R7 | refresh keeps the session, logout closes it | frontend/src/auth/AuthContext.jsx#L17-L25 | refresh, then Ieșire |
-| S11-R8 | README Stage 11 section + AI log | README.md, ai-log/etapa-11.md | read |
-| S11-R9 | commit "Stage 11" pushed | [Commit Link](https://github.com/darius6525/Porumb-Darius-proiect-TW/commits/main) | commit history |
+| S11-R1 | register creates an account; password stored only as a bcrypt hash | [auth.js#L27-L55](https://github.com/darius6525/Porumb-Darius-proiect-TW/blob/75b5645f468fdcf1478ad334bdc8819a256edf87/backend/src/routes/auth.js#L27-L55) | SELECT parola_hash FROM users |
+| S11-R2 | wrong login returns 401 with a message that does not say what was wrong | [auth.js#L58-L75](https://github.com/darius6525/Porumb-Darius-proiect-TW/blob/75b5645f468fdcf1478ad334bdc8819a256edf87/backend/src/routes/auth.js#L58-L75) | wrong password, unknown email |
+| S11-R3 | protected route returns 401 without token | [app.js#L20](https://github.com/darius6525/Porumb-Darius-proiect-TW/blob/75b5645f468fdcf1478ad334bdc8819a256edf87/backend/src/app.js#L20), [middleware/auth.js](https://github.com/darius6525/Porumb-Darius-proiect-TW/blob/75b5645f468fdcf1478ad334bdc8819a256edf87/backend/src/middleware/auth.js) | curl without header |
+| S11-R4 | two users see different lists | [tasks.js (req.user.id)](https://github.com/darius6525/Porumb-Darius-proiect-TW/blob/75b5645f468fdcf1478ad334bdc8819a256edf87/backend/src/routes/tasks.js) | log in as Ana, then Bogdan |
+| S11-R5 | another user's item gives 404 on read, update and delete | [tasks.js#L32-L46 (loadTask)](https://github.com/darius6525/Porumb-Darius-proiect-TW/blob/75b5645f468fdcf1478ad334bdc8819a256edf87/backend/src/routes/tasks.js#L32-L46) | curl with Ana's token on Bogdan's id |
+| S11-R6 | user_id comes only from req.user.id | [tasks.js](https://github.com/darius6525/Porumb-Darius-proiect-TW/blob/75b5645f468fdcf1478ad334bdc8819a256edf87/backend/src/routes/tasks.js) | search for DEMO_USER_ID, req.body.user_id |
+| S11-R7 | refresh keeps the session, logout closes it | [AuthContext.jsx#L17-L25](https://github.com/darius6525/Porumb-Darius-proiect-TW/blob/75b5645f468fdcf1478ad334bdc8819a256edf87/frontend/src/auth/AuthContext.jsx#L17-L25) | refresh, then Ieșire |
+| S11-R8 | README Stage 11 section + AI log | [README.md](https://github.com/darius6525/Porumb-Darius-proiect-TW/blob/75b5645f468fdcf1478ad334bdc8819a256edf87/README.md), [etapa-11.md](https://github.com/darius6525/Porumb-Darius-proiect-TW/blob/75b5645f468fdcf1478ad334bdc8819a256edf87/ai-log/etapa-11.md) | read |
+| S11-R9 | commit "Stage 11" pushed | [Commit Link](https://github.com/darius6525/Porumb-Darius-proiect-TW/commit/75b5645f468fdcf1478ad334bdc8819a256edf87) | commit history |
