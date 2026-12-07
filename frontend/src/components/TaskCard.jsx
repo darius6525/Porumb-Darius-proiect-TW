@@ -26,6 +26,9 @@ export default function TaskCard({ task, onToggle, onDelete }) {
               Prioritate {ETICHETE_PRIORITATE[task.prioritate] || task.prioritate}
             </span>
           )}
+          {task.categorie_nume && (
+            <span className={styles.categorie}>{task.categorie_nume}</span>
+          )}
         </div>
       </div>
 

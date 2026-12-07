@@ -1,11 +1,18 @@
 import { useEffect, useState } from "react";
 import TaskList from "../components/TaskList.jsx";
 import TaskForm from "../components/TaskForm.jsx";
-import { fetchTasks, createTask, updateTask, deleteTask } from "../api.js";
+import {
+  createTask,
+  deleteTask,
+  fetchCategorii,
+  fetchTasks,
+  updateTask,
+} from "../api.js";
 import styles from "./TaskuriPage.module.css";
 
 export default function TaskuriPage() {
   const [taskuri, setTaskuri] = useState([]);
+  const [categorii, setCategorii] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
@@ -13,8 +20,15 @@ export default function TaskuriPage() {
     let ignore = false;
     async function load() {
       try {
-        const data = await fetchTasks();
-        if (!ignore) setTaskuri(data);
+        // cele două cereri pleacă în paralel
+        const [dateTaskuri, dateCategorii] = await Promise.all([
+          fetchTasks(),
+          fetchCategorii(),
+        ]);
+        if (!ignore) {
+          setTaskuri(dateTaskuri);
+          setCategorii(dateCategorii);
+        }
       } catch (err) {
         if (!ignore) setError(err.message);
       } finally {
@@ -29,16 +43,14 @@ export default function TaskuriPage() {
 
   async function handleAdd(task) {
     const creat = await createTask(task);
-    setTaskuri((prev) => [...prev, creat]);
+    setTaskuri((prev) => [creat, ...prev]); // cele mai noi primele, ca la server
   }
 
   async function handleToggle(id) {
     const task = taskuri.find((t) => t.id === id);
     try {
       const actualizat = await updateTask(id, { gata: !task.gata });
-      setTaskuri((prev) =>
-        prev.map((t) => (t.id === id ? actualizat : t))
-      );
+      setTaskuri((prev) => prev.map((t) => (t.id === id ? actualizat : t)));
     } catch (err) {
       setError(err.message);
     }
@@ -59,7 +71,7 @@ export default function TaskuriPage() {
     <div className={styles.grid}>
       <section className="panel">
         <h2>Adaugă task</h2>
-        <TaskForm onAdd={handleAdd} />
+        <TaskForm categorii={categorii} onSubmit={handleAdd} />
       </section>
 
       <section className="panel">
@@ -78,11 +90,7 @@ export default function TaskuriPage() {
           </p>
         )}
         {!loading && (
-          <TaskList
-            taskuri={taskuri}
-            onToggle={handleToggle}
-            onDelete={handleDelete}
-          />
+          <TaskList taskuri={taskuri} onToggle={handleToggle} onDelete={handleDelete} />
         )}
       </section>
     </div>

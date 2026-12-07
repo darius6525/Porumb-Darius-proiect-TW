@@ -1,6 +1,9 @@
 import express from "express";
 import cors from "cors";
 import tasksRouter from "./routes/tasks.js";
+import categoriiRouter from "./routes/categorii.js";
+import authRouter from "./routes/auth.js";
+import { requireAuth } from "./middleware/auth.js";
 
 const app = express();
 
@@ -11,13 +14,21 @@ app.get("/health", (req, res) => {
   res.json({ status: "ok" });
 });
 
-app.use("/tasks", tasksRouter);
+app.use("/auth", authRouter);
+
+// Tot ce e sub /tasks cere un token valid
+app.use("/tasks", requireAuth, tasksRouter);
+app.use("/categorii", categoriiRouter);
 
 app.use((req, res) => {
   res.status(404).json({ error: "Ruta nu există" });
 });
 
 app.use((err, req, res, next) => {
+  // Cheie străină invalidă, de exemplu categorie_id inexistent
+  if (err.code === "ER_NO_REFERENCED_ROW_2") {
+    return res.status(400).json({ error: "Categoria nu există" });
+  }
   console.error(err);
   const status = err.status || 500;
   res.status(status).json({

@@ -2,5 +2,6 @@
   "resource": "tasks",
   "title": "titlu",
   "done": "gata",
-  "sample": { "prioritate": "medie" }
+  "sample": { "prioritate": "mare", "categorie_id": 1 },
+  "categories": "categorii"
 }

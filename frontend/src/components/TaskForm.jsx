@@ -3,10 +3,21 @@ import { PRIORITATI } from "../constants.js";
 import styles from "./TaskForm.module.css";
 
 const TITLU_MAX = 100;
+const GOL = { titlu: "", prioritate: "medie", categorie_id: null, gata: false };
 
-export default function TaskForm({ onAdd }) {
-  const [titlu, setTitlu] = useState("");
-  const [prioritate, setPrioritate] = useState("medie");
+// Folosit și la adăugare (pagina cu lista), și la editare (pagina de detaliu).
+export default function TaskForm({
+  categorii = [],
+  initial = GOL,
+  onSubmit,
+  submitLabel = "Adaugă",
+  resetDupaSalvare = true,
+  arataStatus = false,
+}) {
+  const [titlu, setTitlu] = useState(initial.titlu);
+  const [prioritate, setPrioritate] = useState(initial.prioritate);
+  const [categorieId, setCategorieId] = useState(initial.categorie_id);
+  const [gata, setGata] = useState(initial.gata);
   const [eroare, setEroare] = useState("");
   const [trimite, setTrimite] = useState(false);
 
@@ -30,9 +41,13 @@ export default function TaskForm({ onAdd }) {
     setTrimite(true);
 
     try {
-      await onAdd({ titlu: titlu.trim(), prioritate, gata: false });
-      setTitlu("");
-      setPrioritate("medie");
+      await onSubmit({ titlu: titlu.trim(), prioritate, categorie_id: categorieId, gata });
+      if (resetDupaSalvare) {
+        setTitlu(GOL.titlu);
+        setPrioritate(GOL.prioritate);
+        setCategorieId(GOL.categorie_id);
+        setGata(GOL.gata);
+      }
     } catch (err) {
       setEroare(err.message);
     } finally {
@@ -70,6 +85,37 @@ export default function TaskForm({ onAdd }) {
         </select>
       </label>
 
+      <label>
+        Categorie
+        {/* valorile din select sunt text; se convertesc înapoi în număr sau null */}
+        <select
+          value={categorieId ?? ""}
+          onChange={(e) =>
+            setCategorieId(e.target.value === "" ? null : Number(e.target.value))
+          }
+          data-testid="form-categorie_id"
+        >
+          <option value="">Fără categorie</option>
+          {categorii.map((c) => (
+            <option key={c.id} value={c.id}>
+              {c.nume}
+            </option>
+          ))}
+        </select>
+      </label>
+
+      {arataStatus && (
+        <label className={styles.checkbox}>
+          <input
+            type="checkbox"
+            checked={gata}
+            onChange={(e) => setGata(e.target.checked)}
+            data-testid="form-gata"
+          />
+          Finalizat
+        </label>
+      )}
+
       {eroare && (
         <p className="error" data-testid="form-error">
           {eroare}
@@ -77,7 +123,7 @@ export default function TaskForm({ onAdd }) {
       )}
 
       <button type="submit" className="btn" disabled={trimite} data-testid="form-submit">
-        {trimite ? "Se salvează..." : "Adaugă"}
+        {trimite ? "Se salvează..." : submitLabel}
       </button>
     </form>
   );
