@@ -19,13 +19,23 @@ to a user, and the user id always comes from the token, never from the request
 body. Demo accounts: ana@autoservice.local and bogdan@autoservice.local,
 password parola123.
 
+## Stage 12: Docker Compose
+The whole app runs with one command: nginx serves the built frontend,
+Node runs the API, MariaDB keeps the data.
+
+    cp .env.example .env
+    docker compose up --build
+
+App: http://localhost:8080 · API: http://localhost:3001
+
 ## Status
 - [x] Stage 1: static mockup
 - [x] Stage 2: data logic in JavaScript
 - [x] Stage 9: own backend with Express
 - [x] Stage 10: MariaDB and full CRUD
 - [x] Stage 11: authentication with JWT
-- [ ] Stage 12: Docker Compose
+- [x] Stage 12: Docker Compose
+- [ ] Stage 13: final presentation
 
 ## Stage 2 Checklist
 | ID | Requirement | Where (permalink) | How to check |
